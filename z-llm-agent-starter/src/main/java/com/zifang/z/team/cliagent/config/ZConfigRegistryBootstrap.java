@@ -1,5 +1,6 @@
 package com.zifang.z.team.cliagent.config;
 
+import com.zifang.util.core.lang.StringUtil;
 import com.zifang.z.config.client.config.ZConfigService;
 import com.zifang.z.config.client.naming.ZNamingService;
 import com.zifang.z.config.starter.properties.ZConfigProperties;
@@ -72,7 +73,7 @@ public class ZConfigRegistryBootstrap implements ApplicationRunner, DisposableBe
         config.setServiceName(registryProps.getServiceName());
         config.setClusterName(registryProps.getClusterName());
         config.setHeartbeatIntervalSeconds(registryProps.getHeartbeatIntervalSeconds());
-        String ip = firstNonBlank(registryProps.getIp(),
+        String ip = StringUtil.firstNonBlank(registryProps.getIp(),
                 zConfigProperties != null ? zConfigProperties.getNaming().getIp() : null);
         config.setIp(ip);
         if (zConfigProperties != null) {
@@ -107,15 +108,5 @@ public class ZConfigRegistryBootstrap implements ApplicationRunner, DisposableBe
         } catch (Exception e) {
             log.warn("[z-config-registry] deregistration failed (ignored): " + e.getMessage(), e);
         }
-    }
-
-    private static String firstNonBlank(String first, String second) {
-        if (first != null && !first.trim().isEmpty()) {
-            return first.trim();
-        }
-        if (second != null && !second.trim().isEmpty()) {
-            return second.trim();
-        }
-        return null;
     }
 }
