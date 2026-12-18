@@ -20,7 +20,7 @@
 
 | 能力 | 状态 | 代码位置 |
 |---|---|---|
-| 进程启动 + `--port` / `--nacos.addr` 解析 | ✅ | `proxy/ProxyApplication.java` |
+| 进程启动 + `--port` / `--z.config.server-addr`（兼容 `--nacos.addr`）解析 | ✅ | `proxy/ProxyApplication.java` |
 | HTTP 服务（JDK `com.sun.net.httpserver`，非 Spring） | ✅ | `proxy/ProxyHttpServer.java` |
 | `POST /v1/chat/completions` OpenAI 兼容（SSE 流式 + 非流式） | ✅ | `proxy/ProxyChatHandler.java` |
 | `GET /v1/cli-agents` 列出本机可用 CLI | ✅ | `proxy/ProxyCliListHandler.java` |
@@ -34,7 +34,7 @@
 | Minimax 配置加载 | ✅ | `wrapper/MinimaxConfigLoader.java` |
 | 进程复用 / 超时 / 提示投递 | ✅ | `CliProcessRegistry` · `CliProcessTimeout` · `CliPromptDelivery` |
 | 流式事件解析（JSONL → SSE） | ✅ | `StreamJsonParser` · `StreamEventBridge` |
-| Nacos 服务注册 | ✅ | `proxy/NacosRegistryService.java` |
+| z-config naming 服务注册 / 心跳 / 发现 | ✅ | `proxy/ZConfigRegistryService.java` · `proxy/ZConfigRegistryConfig.java` |
 | 单元测试 | ✅ 8 个测试类 | `src/test/java/.../wrapper/` |
 
 **实测（2026-10-26，本机）**：
@@ -49,7 +49,7 @@ curl http://127.0.0.1:19098/health  →  {"status":"ok"}
 | 模块 | 职责 | 产物 |
 |---|---|---|
 | `z-llm-agent-common` | DTO、错误码（零运行时依赖） | 库件 |
-| `z-llm-agent-proxy` | 本地 CLI 代理：自动发现 + OpenAI 兼容流式 API + Nacos 注册 | **fat jar 服务**（主类 `proxy.ProxyApplication`） |
+| `z-llm-agent-proxy` | 本地 CLI 代理：自动发现 + OpenAI 兼容流式 API + z-config naming 注册 | **fat jar 服务**（主类 `proxy.ProxyApplication`） |
 | `z-llm-agent-core` | CliAgentService 门面、proxy 生命周期、代码仓磁盘运维 | 库件 |
 | `z-llm-agent-client` | HTTP SDK（`CliAgentClient`） | 库件 |
 | `z-llm-agent-starter` | 可运行 Spring Boot 进程 | `*-boot.jar`（主类 `cliagent.CliAgentApplication`） |
@@ -66,7 +66,7 @@ z-llm-agent/
 
 ```bash
 mvn -B -DskipTests package            # 五模块全绿，proxy 产出 fat jar（约 47 MB），starter 产出 *-boot.jar
-java -jar z-llm-agent-proxy/target/z-llm-agent-proxy.jar --port=9098 --nacos.addr=127.0.0.1:8848
+java -jar z-llm-agent-proxy/target/z-llm-agent-proxy.jar --port=9098 --z.config.server-addr=127.0.0.1:12888 --z.config.namespace=default
 curl http://127.0.0.1:9098/health
 ```
 

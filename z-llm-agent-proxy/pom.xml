@@ -8,7 +8,7 @@
         z-llm-agent-proxy —— CLI 本地代理服务模块（2026-10-26 归位回本 reactor；
         当日曾短暂独立成仓，同日与 z-team/z-llm-agent 的 4 个模块合并为本仓）。
 
-        形态：服务（shade fat jar），产出物是 `java -jar` 可跑的进程，并向 Nacos 注册。
+        形态：服务（shade fat jar），产出物是 `java -jar` 可跑的进程，并向 z-config naming 注册。
 
         平移时保留的东西：
           - 包名 com.zifang.z.team.agent.proxy 原样不动（改动面太大，且它是内部包，无对外 API 承诺）；
@@ -31,7 +31,7 @@
     <description>
         Standalone CLI proxy: auto-discover local CLI agents, expose OpenAI-compatible streaming chat API.
         把本机 CLI agent（Claude Code / Qoder / Hermes / Opencode / Minimax）暴露成 OpenAI 兼容
-        streaming chat API，并向 Nacos 注册。Wrapper 层已合入本模块。
+        streaming chat API，并向 z-config 注册。Wrapper 层已合入本模块。
     </description>
 
 
@@ -58,10 +58,11 @@
             <artifactId>jackson-databind</artifactId>
         </dependency>
 
-        <!-- Nacos 服务注册（proxy 启动后将自己注册到 Nacos） -->
+        <!-- z-config naming 注册/发现（替代 nacos-client；版本由 z-boot-parent DM 管理）。
+             纯 Java 启动走 ZConfigFactory；Spring Boot 形态复用 starter 自动装配的 ZNamingService。 -->
         <dependency>
-            <groupId>com.alibaba.nacos</groupId>
-            <artifactId>nacos-client</artifactId>
+            <groupId>io.github.yuku123</groupId>
+            <artifactId>z-config-client</artifactId>
         </dependency>
         <!-- z-util-parser-json (替换 fastjson: 提供 JsonUtil + JsonObject + JsonArray) -->
         <dependency>

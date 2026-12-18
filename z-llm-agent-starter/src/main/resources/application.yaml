@@ -1,6 +1,20 @@
-# CLI Agent 独立进程默认配置；端口可由 Nacos / 启动参数覆盖（设计默认 8092）
+# CLI Agent 独立进程默认配置；端口可由 z-config / 启动参数覆盖（设计默认 8092）
 #server:
 #  port: 8092
+
+# z-config 配置中心 / 注册中心（z-config-spring-boot-starter 自动装配 ZConfigService + ZNamingService）
+# 默认关闭：置 enabled=true 时需同时提供 server-addr（host:port，可逗号分隔多地址），
+# 缺少地址会由 z-config 客户端报参数缺失，推荐用环境变量注入，不要把凭据写进本文件。
+z:
+  config:
+    enabled: ${Z_CONFIG_ENABLED:false}
+    server-addr: ${Z_CONFIG_SERVER_ADDR:}
+    namespace: ${Z_CONFIG_NAMESPACE:default}
+    # username: ${Z_CONFIG_USERNAME:}
+    # password: ${Z_CONFIG_PASSWORD:}
+    naming:
+      auto-register: true
+      ip: ${Z_CONFIG_NAMING_IP:}
 
 cli-agent:
   enabled: true
@@ -11,6 +25,13 @@ cli-agent:
   http-read-timeout-seconds: 600
   session-dir: ~/.z-team
   default-cli-type: claude-code
+  registry:
+    # z.config.enabled=false（无 ZNamingService bean）时自动跳过注册，不阻断启动
+    enabled: true
+    service-name: ${CLI_AGENT_REGISTRY_SERVICE_NAME:z-llm-agent-proxy}
+    cluster-name: ${CLI_AGENT_REGISTRY_CLUSTER_NAME:DEFAULT}
+    heartbeat-interval-seconds: ${CLI_AGENT_REGISTRY_HEARTBEAT_INTERVAL_SECONDS:30}
+    ip: ${CLI_AGENT_REGISTRY_IP:}
   worker:
     agent-core: 1
     agent-max: 2
@@ -19,7 +40,7 @@ cli-agent:
     enabled: true
     root: ""
     clone-timeout-minutes: 10
-    # ⚠ 凭据一律留空默认，由 Nacos / 环境变量注入（属性源 env > jar 内 yaml）：
+    # ⚠ 凭据一律留空默认，由 z-config / 环境变量注入（属性源 env > jar 内 yaml）：
     # 字面量默认值会随 jar 发到 Maven Central（中央件不可撤回）⇒ 见 046 卡同类处置。
     git-username: ${CLI_AGENT_GIT_USERNAME:}
     git-password: ${CLI_AGENT_GIT_PASSWORD:}

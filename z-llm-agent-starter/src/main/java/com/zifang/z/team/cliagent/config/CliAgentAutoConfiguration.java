@@ -13,6 +13,7 @@ import org.springframework.context.annotation.Import;
         CliAgentThreadPoolConfiguration.class,
         CliAgentCoreConfiguration.class,
         CliAgentCodeRepoConfiguration.class,
+        CliAgentRegistryConfiguration.class,
         EmbeddedProxyBootstrap.class
 })
 public class CliAgentAutoConfiguration {

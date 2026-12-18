@@ -1,9 +1,11 @@
 package com.zifang.z.team.agent.proxy;
 
+import com.zifang.z.config.client.naming.ZNamingService;
 import com.zifang.z.team.agent.runtime.CliAgentRegistry;
 import com.zifang.z.team.agent.wrapper.*;
 
 import java.util.List;
+import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
@@ -18,15 +20,19 @@ import java.util.logging.Logger;
  *   <li>创建 CliAgentWrapperRegistry（注册三种 wrapper）</li>
  *   <li>创建 CliChatExecutor 并注入 wrapperRegistry</li>
  *   <li>启动 ProxyHttpServer</li>
+ *   <li>配置了 z-config 时通过 naming 注册服务（z.config.* / 兼容旧 --nacos.*；未配置则跳过）</li>
  * </ol>
  *
  * <p>用法：
  * <pre>{@code
- * # 脸启动（不注册 Nacos）
+ * # 裸启动（不注册 z-config）
  * java -jar z-llm-agent-proxy-*.jar --port=9098
  *
- * # 启动并注册到 Nacos
- * java -jar z-llm-agent-proxy-*.jar --port=9098 --nacos.addr=127.0.0.1:8848
+ * # 启动并注册到 z-config naming
+ * java -jar z-llm-agent-proxy-*.jar --port=9098 --z.config.server-addr=127.0.0.1:12888 --z.config.namespace=default
+ *
+ * # 兼容旧参数（映射到 z-config，不依赖 nacos-client）
+ * java -jar z-llm-agent-proxy-*.jar --port=9098 --nacos.addr=127.0.0.1:12888
  * }</pre>
  */
 public class ProxyApplication {
@@ -66,18 +72,31 @@ public class ProxyApplication {
         // 7. 启动 HTTP 服务器
         int actualPort = ProxyHttpServer.start(port, cliRegistry, cliExecutor, sessionRegistry);
 
-        // 8. 将本机 CLI 信息注册到 Nacos 配置中心（可选）
-        String nacosAddr = parseArg(args, "--nacos.addr", null);
-        String nacosNamespace = parseArg(args, "--nacos.namespace", "application");
-        String nacosDataId = parseArg(args, "--nacos.data.id", "z-team-register");
-        String nacosIp = parseArg(args, "--nacos.ip", null);
-        NacosRegistryService.register(nacosAddr, nacosNamespace, nacosDataId,
-                actualPort, discoveredClis, nacosIp);
+        // 8. 将本机服务 / CLI 信息注册到 z-config naming（可选；缺少配置不阻断启动）
+        ZConfigRegistryConfig registryConfig = ZConfigRegistryConfig.fromArgs(args, System.getenv());
+        ZConfigRegistryService registryService = null;
+        if (registryConfig.isConfigured()) {
+            try {
+                ZNamingService namingService = ZConfigRegistryService.createNamingService(registryConfig);
+                if (namingService != null) {
+                    registryService = new ZConfigRegistryService(namingService, null, registryConfig);
+                    registryService.register(actualPort, discoveredClis, registryConfig.getIp());
+                }
+            } catch (Throwable t) {
+                LOG.log(Level.WARNING, "z-config service registration skipped: " + t.getMessage(), t);
+                registryService = null;
+            }
+        } else {
+            LOG.info("z-config server-addr not configured, skipping service registration");
+        }
 
         // 9. 注册 shutdown hook
+        final ZConfigRegistryService finalRegistryService = registryService;
         Runtime.getRuntime().addShutdownHook(new Thread(() -> {
             LOG.info("Shutting down z-llm-agent-proxy...");
-            NacosRegistryService.deregister();
+            if (finalRegistryService != null) {
+                finalRegistryService.deregister();
+            }
             ProxyHttpServer.stop();
         }));
 

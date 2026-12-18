@@ -57,7 +57,7 @@ z-agent-proxy/
 ├── LICENSE                     # MIT
 ├── README.md
 ├── _doc/001_arch/00-overview.md  # 文档收口（001_arch 唯一强制桶）
-├── _frontend/z-agent-proxy-suit/  # 前端控制台子工程（React + Vite，14 个受控文件，不被 Maven 构建读取）
+├── _frontend/z-agent-proxy-suit/  # 前端控制台子工程（React + Vite，15 个受控文件，不被 Maven 构建读取）
 └── src/
     ├── main/java/com/zifang/z/agent/proxy/
     │   ├── spi/ThirdPartyAgentAdapter.java          # SPI：Agent + 6 个额外方法
@@ -71,7 +71,7 @@ z-agent-proxy/
 
 `git ls-files` 实测文件清单（上面这些）：主源码 Java（SPI + **2** 个 adapter）、测试 `AiderAdapterTest.java`
 与本次新增的 `ReadmeClaimsTest.java`，外加 `pom.xml` / `LICENSE` / `README.md` / `.gitignore` /
-`_doc/001_arch/00-overview.md`，以及 `_frontend/z-agent-proxy-suit/` 下 **14** 个受控文件。
+`_doc/001_arch/00-overview.md`，以及 `_frontend/z-agent-proxy-suit/` 下 **15** 个受控文件。
 仓根另有 `target/` 与 `.flattened-pom.xml`，两者都由 [`.gitignore`](.gitignore)
 忽略、属于 flatten-maven-plugin / Maven 的**构建产物**，不是源码，也不在本文档化范围内。
 本仓**没有** `src/main/resources`、没有 `Dockerfile` / `docker-compose*.yml` / `deploy/` / `k8s/` / `Makefile`；

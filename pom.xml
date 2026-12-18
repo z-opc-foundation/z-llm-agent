@@ -15,7 +15,7 @@
         六个模块：
         - z-llm-agent-common   DTO、错误码（零运行时依赖）
         - z-llm-agent-proxy    本地 CLI 代理：自动发现本机 CLI（claude/hermes/qoder 等），
-                               OpenAI 兼容流式 API，shade fat jar 独立运行 + Nacos 注册
+                               OpenAI 兼容流式 API，shade fat jar 独立运行 + z-config naming 注册
         - z-agent-proxy        三方 agent 适配代理（Cursor/Operator/Aider/Codeium/Continue
                                → z-agent-kernel Agent SPI）
         - z-llm-agent-core     CliAgentService 门面、proxy 生命周期、代码仓磁盘运维

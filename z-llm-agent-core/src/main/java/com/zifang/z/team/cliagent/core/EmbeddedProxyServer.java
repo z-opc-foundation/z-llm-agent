@@ -14,6 +14,9 @@ import com.zifang.z.team.agent.wrapper.QoderProcessWrapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import java.util.Collections;
+import java.util.List;
+
 /**
  * 内嵌 agent-proxy HTTP 服务生命周期（参考 bench EmbeddedProxyBootstrap，bench 侧不改动）。
  */
@@ -25,6 +28,7 @@ public class EmbeddedProxyServer {
     private final int proxyPort;
     private final int runTimeoutSeconds;
     private int actualPort;
+    private List<CliDiscoveryService.DiscoveredCli> discoveredClis = Collections.emptyList();
 
     public EmbeddedProxyServer(String sessionDir, int proxyPort, int runTimeoutSeconds) {
         this.sessionDir = sessionDir;
@@ -38,8 +42,8 @@ public class EmbeddedProxyServer {
         log.info("Starting embedded agent-proxy on port {}", proxyPort);
 
         CliAgentRegistry cliRegistry = new CliAgentRegistry(sessionDir);
-        int registered = CliDiscoveryService.discoverAndRegister(cliRegistry).size();
-        log.info("CLI discovery finished, {} agents in registry", registered);
+        discoveredClis = CliDiscoveryService.discoverAndRegister(cliRegistry);
+        log.info("CLI discovery finished, {} agents in registry", cliRegistry.listConfigs().size());
 
         CliAgentWrapperRegistry wrapperRegistry = new CliAgentWrapperRegistry(
                 new ClaudeCodeWrapper(),
@@ -62,5 +66,12 @@ public class EmbeddedProxyServer {
 
     public int getActualPort() {
         return actualPort;
+    }
+
+    /**
+     * 启动期自动发现的本机 CLI 列表（供 z-config naming 注册使用）。
+     */
+    public List<CliDiscoveryService.DiscoveredCli> getDiscoveredClis() {
+        return discoveredClis;
     }
 }

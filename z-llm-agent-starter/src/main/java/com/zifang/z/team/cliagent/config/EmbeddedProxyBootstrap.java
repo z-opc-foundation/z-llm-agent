@@ -1,5 +1,6 @@
 package com.zifang.z.team.cliagent.config;
 
+import com.zifang.z.team.agent.proxy.CliDiscoveryService;
 import com.zifang.z.team.cliagent.core.EmbeddedProxyServer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -44,5 +45,21 @@ public class EmbeddedProxyBootstrap {
         if (proxyServer != null) {
             proxyServer.stop();
         }
+    }
+
+    /**
+     * 内嵌 proxy 实际监听端口（启动前为 0）。
+     */
+    public int getActualPort() {
+        return proxyServer != null ? proxyServer.getActualPort() : 0;
+    }
+
+    /**
+     * 启动期发现的本机 CLI（供 z-config naming 注册）。
+     */
+    public java.util.List<CliDiscoveryService.DiscoveredCli> getDiscoveredClis() {
+        return proxyServer != null
+                ? proxyServer.getDiscoveredClis()
+                : java.util.Collections.<CliDiscoveryService.DiscoveredCli>emptyList();
     }
 }

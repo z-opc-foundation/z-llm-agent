@@ -8,7 +8,7 @@
   <name>z-llm-agent-proxy (CLI Agent Proxy)</name>
   <description>Standalone CLI proxy: auto-discover local CLI agents, expose OpenAI-compatible streaming chat API.
         把本机 CLI agent（Claude Code / Qoder / Hermes / Opencode / Minimax）暴露成 OpenAI 兼容
-        streaming chat API，并向 Nacos 注册。Wrapper 层已合入本模块。</description>
+        streaming chat API，并向 z-config 注册。Wrapper 层已合入本模块。</description>
   <url>https://github.com/z-opc-foundation/z-llm-agent/z-llm-agent-proxy</url>
   <licenses>
     <license>
@@ -61,9 +61,9 @@
       <scope>compile</scope>
     </dependency>
     <dependency>
-      <groupId>com.alibaba.nacos</groupId>
-      <artifactId>nacos-client</artifactId>
-      <version>2.0.4</version>
+      <groupId>io.github.yuku123</groupId>
+      <artifactId>z-config-client</artifactId>
+      <version>1.0.12</version>
       <scope>compile</scope>
     </dependency>
     <dependency>
