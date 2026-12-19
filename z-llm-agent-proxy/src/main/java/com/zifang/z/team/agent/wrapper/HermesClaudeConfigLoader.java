@@ -13,6 +13,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import com.zifang.util.core.lang.StringUtil;
 
 /**
  * 从 hermes 配置（~/.hermes/config.yaml）加载 Claude Code 的 Anthropic 兼容端点配置。
@@ -204,11 +205,7 @@ public final class HermesClaudeConfigLoader {
     }
 
     private static String trimToNull(String value) {
-        if (value == null) {
-            return null;
-        }
-        String t = value.trim();
-        return t.isEmpty() ? null : t;
+        return StringUtil.trimToNull(value);
     }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
