@@ -113,7 +113,7 @@ public final class HermesClaudeConfigLoader {
                         + " (config=" + configPath + ")");
                 return ClaudeAnthropicConfig.empty();
             }
-            String apiKey = trimToNull(provider.apiKey);
+            String apiKey = StringUtil.trimToNull(provider.apiKey);
             if (apiKey == null) {
                 LOG.warning("api_key missing for provider " + providerName + " in " + configPath);
                 return ClaudeAnthropicConfig.empty();
@@ -171,7 +171,7 @@ public final class HermesClaudeConfigLoader {
     }
 
     static String resolveBaseUrl(String providerName, String configured) {
-        String trimmed = trimToNull(configured);
+        String trimmed = StringUtil.trimToNull(configured);
         if (trimmed != null) {
             return toAnthropicCompatibleUrl(trimmed);
         }
@@ -194,7 +194,7 @@ public final class HermesClaudeConfigLoader {
     }
 
     static String resolveModel(String providerName, String configured) {
-        String trimmed = trimToNull(configured);
+        String trimmed = StringUtil.trimToNull(configured);
         if (trimmed != null) {
             return trimmed;
         }
@@ -204,9 +204,6 @@ public final class HermesClaudeConfigLoader {
         return MINIMAX_DEFAULT_MODEL;
     }
 
-    private static String trimToNull(String value) {
-        return StringUtil.trimToNull(value);
-    }
 
     @JsonIgnoreProperties(ignoreUnknown = true)
     static class RootConfig {
