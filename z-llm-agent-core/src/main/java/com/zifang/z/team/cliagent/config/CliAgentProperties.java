@@ -1,6 +1,7 @@
 package com.zifang.z.team.cliagent.config;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
+import com.zifang.util.core.lang.StringUtil;
 
 /**
  * CLI Agent 服务配置（前缀 {@code cli-agent}）。
@@ -165,7 +166,7 @@ public class CliAgentProperties {
         }
 
         public void setIp(String ip) {
-            this.ip = ip == null ? "" : ip.trim();
+            this.ip = StringUtil.trimToEmpty(ip);
         }
     }
 
@@ -235,7 +236,7 @@ public class CliAgentProperties {
         }
 
         public void setRoot(String root) {
-            this.root = root == null ? "" : root.trim();
+            this.root = StringUtil.trimToEmpty(root);
         }
 
         public long getCloneTimeoutMinutes() {
@@ -251,7 +252,7 @@ public class CliAgentProperties {
         }
 
         public void setGitUsername(String gitUsername) {
-            this.gitUsername = gitUsername == null ? "" : gitUsername.trim();
+            this.gitUsername = StringUtil.trimToEmpty(gitUsername);
         }
 
         public String getGitPassword() {

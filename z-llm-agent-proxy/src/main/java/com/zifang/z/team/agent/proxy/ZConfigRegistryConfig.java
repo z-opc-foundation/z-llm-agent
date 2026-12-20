@@ -1,6 +1,7 @@
 package com.zifang.z.team.agent.proxy;
 
 import java.util.Map;
+import com.zifang.util.core.lang.StringUtil;
 import java.util.Properties;
 
 /**
@@ -67,7 +68,7 @@ public class ZConfigRegistryConfig {
     }
 
     public void setServerAddr(String serverAddr) {
-        this.serverAddr = serverAddr == null ? null : serverAddr.trim();
+        this.serverAddr = StringUtil.trim(serverAddr);
     }
 
     public String getNamespace() {
@@ -75,7 +76,7 @@ public class ZConfigRegistryConfig {
     }
 
     public void setNamespace(String namespace) {
-        String trimmed = namespace == null ? "" : namespace.trim();
+        String trimmed = StringUtil.trimToEmpty(namespace);
         this.namespace = trimmed.isEmpty() ? DEFAULT_NAMESPACE : trimmed;
     }
 
@@ -100,7 +101,7 @@ public class ZConfigRegistryConfig {
     }
 
     public void setServiceName(String serviceName) {
-        String trimmed = serviceName == null ? "" : serviceName.trim();
+        String trimmed = StringUtil.trimToEmpty(serviceName);
         this.serviceName = trimmed.isEmpty() ? DEFAULT_SERVICE_NAME : trimmed;
     }
 
@@ -109,7 +110,7 @@ public class ZConfigRegistryConfig {
     }
 
     public void setClusterName(String clusterName) {
-        String trimmed = clusterName == null ? "" : clusterName.trim();
+        String trimmed = StringUtil.trimToEmpty(clusterName);
         this.clusterName = trimmed.isEmpty() ? DEFAULT_CLUSTER_NAME : trimmed;
     }
 
@@ -118,7 +119,7 @@ public class ZConfigRegistryConfig {
     }
 
     public void setDataId(String dataId) {
-        String trimmed = dataId == null ? "" : dataId.trim();
+        String trimmed = StringUtil.trimToEmpty(dataId);
         this.dataId = trimmed.isEmpty() ? DEFAULT_DATA_ID : trimmed;
     }
 
@@ -127,7 +128,7 @@ public class ZConfigRegistryConfig {
     }
 
     public void setGroup(String group) {
-        String trimmed = group == null ? "" : group.trim();
+        String trimmed = StringUtil.trimToEmpty(group);
         this.group = trimmed.isEmpty() ? DEFAULT_GROUP : trimmed;
     }
 
@@ -136,7 +137,7 @@ public class ZConfigRegistryConfig {
     }
 
     public void setIp(String ip) {
-        this.ip = ip == null ? null : ip.trim();
+        this.ip = StringUtil.trim(ip);
     }
 
     public long getHeartbeatIntervalSeconds() {

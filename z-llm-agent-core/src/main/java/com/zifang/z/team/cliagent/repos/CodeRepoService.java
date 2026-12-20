@@ -1,6 +1,7 @@
 package com.zifang.z.team.cliagent.repos;
 
 import com.zifang.z.team.cliagent.common.CliAgentErrorCodes;
+import com.zifang.util.core.lang.StringUtil;
 import com.zifang.z.team.cliagent.config.CliAgentProperties;
 import org.eclipse.jgit.api.Git;
 import org.eclipse.jgit.lib.ObjectId;
@@ -164,7 +165,7 @@ public class CodeRepoService {
         int safePage = page <= 0 ? DEFAULT_PAGE : page;
         int safePageSize = normalizePageSize(pageSize);
         String safeDetail = normalizeDetail(detail);
-        String kw = keyword == null ? "" : keyword.trim().toLowerCase(Locale.ROOT);
+        String kw = StringUtil.trimToEmpty(keyword).toLowerCase(Locale.ROOT);
 
         List<Path> allDirs = listChildDirs(root);
         List<Path> filtered = filterDirsByKeyword(allDirs, kw);
