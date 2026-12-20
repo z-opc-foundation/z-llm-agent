@@ -84,7 +84,7 @@
         <z-team-agent-core.version>1.0.46</z-team-agent-core.version>
         <z-llm-msghub-client.version>1.0.46</z-llm-msghub-client.version>
         <!-- z-util 1.2.x 线（见 DM 内注释）；不占用 z-util.version——那会连带 z-util-expr-* 家族 -->
-        <z-util-line.version>1.2.15</z-util-line.version>
+        <z-util-line.version>1.2.19</z-util-line.version>
     </properties>
 
     <!-- 本机 settings.xml 把 central 镜像到 aliyun，而 aliyun 对本组织新发构件同步滞后
