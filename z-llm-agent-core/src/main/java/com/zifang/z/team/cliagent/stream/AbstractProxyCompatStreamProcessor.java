@@ -1,5 +1,6 @@
 package com.zifang.z.team.cliagent.stream;
 
+import com.zifang.util.core.lang.StringUtil;
 import com.zifang.util.json.JsonUtil;
 import com.zifang.z.team.cliagent.common.CliStreamEvent;
 import com.zifang.z.team.cliagent.common.CliStreamEventPhases;
@@ -110,8 +111,8 @@ public abstract class AbstractProxyCompatStreamProcessor implements CliStreamPro
         CliStreamEvent event = CliStreamEvent.ofType(CliStreamEventTypes.TOOL);
         fillCommon(event, ctx);
         event.setPhase(phase);
-        event.setId(stringOrNull(eventPayload.get("id")));
-        event.setName(stringOrNull(eventPayload.get("name")));
+        event.setId(StringUtil.toString(eventPayload.get("id")));
+        event.setName(StringUtil.toString(eventPayload.get("name")));
         if (eventPayload.get("input") != null) {
             event.setInput(eventPayload.get("input"));
         }
@@ -151,10 +152,6 @@ public abstract class AbstractProxyCompatStreamProcessor implements CliStreamPro
     protected void fillCommon(CliStreamEvent event, CliStreamContext ctx) {
         event.setCliType(ctx.getCliType());
         event.setSessionId(ctx.getSessionId());
-    }
-
-    protected static String stringOrNull(Object value) {
-        return value == null ? null : String.valueOf(value);
     }
 
     /**

@@ -1,5 +1,6 @@
 package com.zifang.z.team.cliagent.core;
 
+import com.zifang.util.core.lang.StringUtil;
 import com.zifang.util.json.JsonUtil;
 import com.zifang.z.team.agent.proxy.ProxyClient;
 import com.zifang.z.team.cliagent.common.CliAgentChatRequest;
@@ -348,7 +349,7 @@ public class CliAgentService {
         Object msg = ((Map<String, Object>) first).get("message");
         if (msg instanceof Map) {
             Object c = ((Map<String, Object>) msg).get("content");
-            return c == null ? null : String.valueOf(c);
+            return StringUtil.toString(c);
         }
         return null;
     }
