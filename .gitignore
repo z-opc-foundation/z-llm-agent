@@ -28,3 +28,4 @@ application-local.yml
 *.log
 logs/
 .gnupg/
+/.cache/

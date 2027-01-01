@@ -100,6 +100,11 @@ MIT License · z-opc-foundation
 
 ---
 
+## 文档目录
+
+- [`_doc/001_arch/`](_doc/001_arch/) — 架构与设计文档
+- [`_doc/003_script/`](_doc/003_script/) — 脚本与工具
+
 <!-- z-opc-foundation-sibling-registry:v1 -->
 ## 🔗 兄弟仓全景（z-opc-foundation 组织）
 
