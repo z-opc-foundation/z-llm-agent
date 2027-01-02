@@ -127,7 +127,7 @@
             </dependency>
             <dependency>
                 <groupId>io.github.yuku123</groupId>
-                <artifactId>z-util-dsl-kernel</artifactId>
+                <artifactId>z-util-dsl</artifactId>
                 <version>${z-util-line.version}</version>
             </dependency>
             <!-- snakeyaml 钉 2.3（z-team 1.0.9 同款修法平移）：jackson-dataformat-yaml 2.18.6

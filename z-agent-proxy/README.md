@@ -89,7 +89,7 @@ z-agent-proxy/
 | 语言 / 运行时 | Java 8 | parent `1.1.0` 下发 `maven.compiler.source/target=8` + `-parameters` |
 | Agent SPI | `z-agent-kernel-agent` / `-message` / `-types` | 本仓 POM **不写 `<version>`**，面值由父链 `z-boot-parent:1.2.4` 的 `z-agent-kernel.version` 下发（见文末「与内核版本的关系」） |
 | HTTP 客户端 | `com.squareup.okhttp3:okhttp:4.12.0` | parent `1.1.0` 属性 `okhttp.version`；kotlin 四格在 `<dependencyManagement>` 里钉字面 `1.9.21`，拒静默降级 |
-| JSON（代码实际用的） | `io.github.yuku123:z-util-parser-json:1.2.2`（自研 `JsonUtil` / `JsonCursor`） | 根 POM `<dependencyManagement>` 钉字面 `1.2.2`（同笔还钉 `z-util-core` / `z-util-dsl-kernel` 各 `1.2.2`） |
+| JSON（代码实际用的） | `io.github.yuku123:z-util-parser-json:1.2.2`（自研 `JsonUtil` / `JsonCursor`） | 根 POM `<dependencyManagement>` 钉字面 `1.2.2`（同笔还钉 `z-util-core` / `z-util-dsl` 各 `1.2.2`） |
 | JSON（仍在 POM 里、但代码零引用） | `com.fasterxml.jackson.core:jackson-databind:2.18.6` | parent `1.1.0` 的 `jackson-bom`；2026-10-16 起 `CursorAdapter` 已改走 `z-util`，`src/` 里 Jackson 引用 **0 处** |
 | 日志门面 | `org.slf4j:slf4j-api:2.0.16` | 本仓 POM **刻意留字面版本**：父链（spring-boot 2.7.18）给的是 `1.7.36`，删掉就是降级 |
 | 测试 | `junit:junit:4.13.2`（test scope，存量 JUnit 4 单测）+ `org.junit.jupiter:junit-jupiter` / `org.junit.vintage:junit-vintage-engine`（test scope，README 主张守卫用 JUnit 5；版本由父链 `spring-boot-dependencies:2.7.18` 的 `junit-bom` 下发，本仓不写字面版本） | parent `1.1.0` import 的 `spring-boot-dependencies:2.7.18` |
