@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: z-llm-agent-data
+  namespace: z-llm-agent
+  labels:
+    app.kubernetes.io/name: z-llm-agent
+    app.kubernetes.io/part-of: z-opc-foundation
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 1Gi

@@ -5,10 +5,11 @@
 
 FROM eclipse-temurin:17-jre-jammy
 
-ARG JAR_FILE=target/z-llm-agent-proxy.jar
+ARG JAR_FILE=z-llm-agent-proxy/target/z-llm-agent-proxy.jar
 ENV JAVA_OPTS="-Xms256m -Xmx512m"
 
 WORKDIR /app
+RUN mkdir -p /root/.z-team
 COPY ${JAR_FILE} /app/app.jar
 
 EXPOSE 9098

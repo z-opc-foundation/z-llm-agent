@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: z-llm-agent
+  namespace: z-llm-agent
+  labels:
+    app.kubernetes.io/name: z-llm-agent
+    app.kubernetes.io/part-of: z-opc-foundation
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: z-llm-agent
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: z-llm-agent
+        app.kubernetes.io/part-of: z-opc-foundation
+    spec:
+      containers:
+        - name: z-llm-agent
+          image: z-llm-agent:20270102-fb7960179f
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 9098
+              protocol: TCP
+          env:
+            - name: JAVA_OPTS
+              value: "-Xms256m -Xmx512m"
+          args:
+            - "--port=9098"
+          startupProbe:
+            httpGet:
+              path: /health
+              port: 9098
+            periodSeconds: 5
+            failureThreshold: 36
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 9098
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 9098
+            periodSeconds: 20
+            failureThreshold: 3
+          volumeMounts:
+            - name: data
+              mountPath: /root/.z-team
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: z-llm-agent-data
